@@ -35,6 +35,13 @@ exports = module.exports =
       link_class: 'email'
       icon_class: 'fa-paper-plane'
   projects:
+    TenAnd30:
+      title: '10 & 30'
+      description: 'A 30×30 visual life archive distilling up to ten monthly notes
+                    into artwork across 900 months.'
+      img: '10and30'
+      link: 'https://10and30.xyz'
+      year: '2026'
     HASH:
       title: 'Hash Collision Probabilities'
       description: 'Know the probability of collision when hasing your value!'
