@@ -35,6 +35,13 @@ exports = module.exports =
       link_class: 'email'
       icon_class: 'fa-paper-plane'
   projects:
+    SecDataViz:
+      title: 'SEC Data Viz'
+      description: 'Transform public SEC EDGAR filings into interactive financial charts,
+                    inflection signals, and auditable tables.'
+      img: 'secdataviz'
+      link: 'https://secdataviz.com'
+      year: '2026'
     TenAnd30:
       title: '10 & 30'
       description: 'A 30×30 visual life archive distilling up to ten monthly notes
