@@ -5,7 +5,6 @@ gulp = require 'gulp'
 $ = require('gulp-load-plugins')()
 del = require 'del'
 webpack = require 'webpack'
-WebpackDevServer = require 'webpack-dev-server'
 webpackConfig = require './webpack.config'
 http = require 'http'
 
@@ -65,6 +64,7 @@ exports.copy = task_copy = gulp.parallel(task_copy_assets,
 exports.clean = task_clean = del.bind(null, [paths.dist])
 
 task_server = ->
+  WebpackDevServer = require 'webpack-dev-server'
   config =
     contentBase: paths.dist
     proxy: require './proxy'
