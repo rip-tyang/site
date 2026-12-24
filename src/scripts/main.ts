@@ -3,14 +3,20 @@ import { ColorSwitch } from './color-switch';
 import { AsideEffectGenerator } from './effects/generator';
 import { HashtagManager } from './hashtag-manager';
 import { LetterShuffle } from './letter-shuffle';
+import { startZenBackground } from './zen-bg';
 
 new Banner();
 
 const corner = document.getElementById('corner');
 const canvas = document.getElementById('asideBG') as HTMLCanvasElement | null;
+const mainBg = document.getElementById('mainBG') as HTMLCanvasElement | null;
 const logos = document.getElementById('logo');
 const subtitle = document.getElementsByTagName('h2')[0];
 const effectLabel = document.getElementById('effectLabel');
+
+if (mainBg) {
+  startZenBackground(mainBg);
+}
 
 if (canvas && logos) {
   const hashtagManager = new HashtagManager();
