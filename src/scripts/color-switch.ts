@@ -14,9 +14,21 @@ function splitRGB(color6Digit: string): [number, number, number] {
   ];
 }
 
+function hslToHex(h: number, s: number, l: number): string {
+  const sNorm = s / 100;
+  const lNorm = l / 100;
+  const k = (n: number) => (n + h / 30) % 12;
+  const a = sNorm * Math.min(lNorm, 1 - lNorm);
+  const f = (n: number) =>
+    lNorm - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return [f(0), f(8), f(4)]
+    .map((v) => Math.round(v * 255).toString(16).padStart(2, '0'))
+    .join('');
+}
+
 export class ColorSwitch {
-  private mainColor = '#BE3455';
-  private secondaryColor = 'rgba(190, 52, 85, 0.8)';
+  private mainColor = '#8C4A52';
+  private secondaryColor = 'rgba(140, 74, 82, 0.72)';
   private hashtagManager: HashtagManager;
 
   constructor(option: ColorSwitchOptions) {
@@ -58,13 +70,18 @@ export class ColorSwitch {
       return;
     }
     this.mainColor = `#${hex}`;
-    this.secondaryColor = `rgba(${splitRGB(hex).join(',')},0.8)`;
+    this.secondaryColor = `rgba(${splitRGB(hex).join(',')},0.72)`;
   }
 
+  /**
+   * Generate a tranquil, muted mineral tone (H: 0–360, S: 20–36%, L: 34–45%)
+   * so every click stays calm, harmonious, and legible with white typography.
+   */
   private randomColor = (): void => {
-    const colorString = Math.floor(Math.random() * 0xffffff)
-      .toString(16)
-      .padStart(6, '0');
+    const hue = Math.floor(Math.random() * 360);
+    const sat = 20 + Math.floor(Math.random() * 17);
+    const light = 34 + Math.floor(Math.random() * 12);
+    const colorString = hslToHex(hue, sat, light);
     this.hashtagManager.setHash('color', colorString);
   };
 

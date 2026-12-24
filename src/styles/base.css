@@ -1,28 +1,41 @@
 :root {
-  --main-color: #BE3455;
-  --secondary-color: color-mix(in srgb, var(--main-color) 80%, transparent);
-  --transition-ease: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --main-color: #8C4A52;
+  --secondary-color: color-mix(in srgb, var(--main-color) 72%, transparent);
+  --paper-bg: #FAF8F5;
+  --paper-elevated: #F3EFE9;
+  --ink-primary: #2C2A28;
+  --ink-secondary: #68635C;
+  --hairline: rgba(44, 42, 40, 0.08);
+  --transition-ease: 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --font-mono: 'Inconsolata', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Minimal reset matching legacy nib global-reset() */
+/* Minimal modern reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html, body, div, span, h1, h2, h3, h4, h5, h6, p, a, img, ol, ul, li,
 article, aside, canvas, footer, header, main, nav, section {
   margin: 0;
   padding: 0;
   border: 0;
-  font-size: 100%;
   font: inherit;
   vertical-align: baseline;
-}
-
-body {
-  line-height: 1;
 }
 
 html, body {
   height: 100%;
   width: 100%;
-  font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
+  background-color: var(--paper-bg);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 
   @media (min-width: 901px) {
     overflow: hidden;
@@ -31,8 +44,8 @@ html, body {
 
 *::selection {
   transition: color var(--transition-ease), background-color var(--transition-ease);
-  background-color: #333;
-  color: var(--main-color);
+  background-color: color-mix(in srgb, var(--main-color) 18%, var(--paper-bg));
+  color: var(--ink-primary);
 }
 
 a:link,
@@ -59,12 +72,6 @@ a:hover {
   transition: color var(--transition-ease), fill var(--transition-ease);
   color: var(--secondary-color);
   fill: currentColor;
-
-  &::before,
-  &::after {
-    background-color: currentColor;
-    transition: background-color var(--transition-ease);
-  }
 }
 
 .colorBg {
@@ -73,17 +80,18 @@ a:hover {
 }
 
 .colorHover {
-  transition: background-color var(--transition-ease), color var(--transition-ease);
+  transition: background-color var(--transition-ease), color var(--transition-ease), border-color var(--transition-ease);
 
   &:hover {
     color: var(--main-color);
-    background-color: white;
+    background-color: rgba(255, 255, 255, 0.94);
+    border-color: rgba(255, 255, 255, 0.94);
   }
 }
 
 .colorScroll {
-  --scrollbar-thumb: rgba(255, 255, 255, 0.5);
-  --scrollbar-track: var(--secondary-color);
+  --scrollbar-thumb: color-mix(in srgb, var(--main-color) 32%, transparent);
+  --scrollbar-track: transparent;
 
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   scrollbar-width: thin;
@@ -95,17 +103,26 @@ a:hover {
   }
 
   .colorScroll::-webkit-scrollbar {
-    transition: background-color var(--transition-ease);
     width: 8px;
-    background-color: var(--scrollbar-track);
+    background-color: var(--paper-bg);
   }
 
   .colorScroll::-webkit-scrollbar-thumb {
     background-color: var(--scrollbar-thumb);
+    border-radius: 999px;
   }
 }
 
 .svg-pattern rect {
   font-size: 6px;
   transition: all var(--transition-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

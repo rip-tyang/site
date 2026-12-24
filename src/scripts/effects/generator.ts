@@ -7,27 +7,32 @@ import { AsideEffectSnow } from './snow';
 import { AsideEffectTetris } from './tetris';
 import { AsideEffectThreeBody } from './three-body';
 
-type EffectConstructor = new (option: AsideEffectOptions) => AsideEffect;
+interface EffectEntry {
+  label: string;
+  Ctor: new (option: AsideEffectOptions) => AsideEffect;
+}
 
 export interface AsideEffectGeneratorOptions extends AsideEffectOptions {
   hash: HashtagManager;
   nextTrigger?: HTMLElement | null;
+  labelElem?: HTMLElement | null;
 }
 
 export class AsideEffectGenerator {
-  private effects: EffectConstructor[] = [
-    AsideEffectSnow,
-    AsideEffectTetris,
-    AsideEffectGameOfLife,
-    AsideEffectRandomWalk,
-    AsideEffectSnake,
-    AsideEffectThreeBody,
+  private effects: EffectEntry[] = [
+    { label: 'snow', Ctor: AsideEffectSnow },
+    { label: 'tetris', Ctor: AsideEffectTetris },
+    { label: 'game of life', Ctor: AsideEffectGameOfLife },
+    { label: 'random walk', Ctor: AsideEffectRandomWalk },
+    { label: 'snake', Ctor: AsideEffectSnake },
+    { label: 'three-body', Ctor: AsideEffectThreeBody },
   ];
   private curr: AsideEffect | null = null;
   private instances: (AsideEffect | undefined)[];
   private option: AsideEffectGeneratorOptions;
   private hashtagManager: HashtagManager;
   private nextTrigger: HTMLElement | null;
+  private labelElem: HTMLElement | null;
   private idx = 0;
 
   constructor(option: AsideEffectGeneratorOptions) {
@@ -41,6 +46,7 @@ export class AsideEffectGenerator {
 
     this.nextTrigger = option.nextTrigger ?? null;
     this.nextTrigger?.addEventListener('click', this.next, false);
+    this.labelElem = option.labelElem ?? null;
 
     this.hashChanged();
   }
@@ -63,10 +69,13 @@ export class AsideEffectGenerator {
 
   private play(): void {
     this.curr?.pause().removeListener();
-    const EffectCtor = this.effects[this.idx];
+    const { label, Ctor } = this.effects[this.idx];
     this.instances[this.idx] =
-      this.instances[this.idx] ?? new EffectCtor(this.option);
+      this.instances[this.idx] ?? new Ctor(this.option);
     this.curr = this.instances[this.idx]!;
+    if (this.labelElem) {
+      this.labelElem.textContent = label;
+    }
     this.curr.reset().bindListener().play();
   }
 }

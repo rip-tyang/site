@@ -10,6 +10,7 @@ const corner = document.getElementById('corner');
 const canvas = document.getElementById('asideBG') as HTMLCanvasElement | null;
 const logos = document.getElementById('logo');
 const subtitle = document.getElementsByTagName('h2')[0];
+const effectLabel = document.getElementById('effectLabel');
 
 if (canvas && logos) {
   const hashtagManager = new HashtagManager();
@@ -32,6 +33,7 @@ if (canvas && logos) {
     canvas,
     switchElem: logos.children[0] as HTMLElement | undefined,
     nextTrigger: logos.children[1] as HTMLElement | undefined,
+    labelElem: effectLabel,
     hash: hashtagManager,
   });
 }

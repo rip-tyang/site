@@ -7,7 +7,6 @@ import { siteData } from '../data/site';
 import logoSvg from '../assets/svg/logo.svg?raw';
 import blankSvg from '../assets/svg/blank.svg?raw';
 import cornerSvg from '../assets/svg/corner.svg?raw';
-import frameSvg from '../assets/svg/frame.svg?raw';
 
 import '../styles/base.css';
 import '../styles/nav.css';
@@ -16,34 +15,40 @@ import '../styles/main-frame.css';
 
 <BaseLayout title={siteData.title}>
   <nav class="colorBg">
-    <canvas id="asideBG" class="colorBg colorLight"></canvas>
+    <canvas id="asideBG" class="colorBg colorLight" aria-hidden="true"></canvas>
     <div id="navContainer">
-      <section id="logo" class="color">
-        <Fragment set:html={logoSvg} />
-        <Fragment set:html={blankSvg} />
-      </section>
-      <section id="title">
-        <h1>{siteData.title}</h1>
-        <h2>{siteData.subtitle}</h2>
-      </section>
-      <section id="social">
-        {
-          siteData.social.map((so) => (
-            <a class={so.linkClass} href={so.link} aria-label={so.label}>
-              <SocialIcon id={so.id} />
-            </a>
-          ))
-        }
-      </section>
-      <section id="description">
-        {siteData.description.map((line) => <p>{line}</p>)}
-      </section>
+      <div class="navTop">
+        <section id="logo" class="color">
+          <Fragment set:html={logoSvg} />
+          <Fragment set:html={blankSvg} />
+        </section>
+        <section id="title">
+          <h1>{siteData.title}</h1>
+          <h2>{siteData.subtitle}</h2>
+        </section>
+        <section id="social" aria-label="Social links">
+          {
+            siteData.social.map((so) => (
+              <a class={so.linkClass} href={so.link} aria-label={so.label} title={so.label}>
+                <SocialIcon id={so.id} />
+              </a>
+            ))
+          }
+        </section>
+        <section id="description">
+          {siteData.description.map((line) => line && <p>{line}</p>)}
+        </section>
+      </div>
       <footer>
+        <p id="effectHint" class="effectHint" aria-live="polite">
+          <span class="effectDot" aria-hidden="true"></span>
+          <span id="effectLabel">ambient</span>
+        </p>
         <a class="colorHover" id="resume" href="/assets/data/resume.pdf">Resume</a>
         <p id="copyright">{siteData.copyright}</p>
       </footer>
     </div>
-    <div id="corner" class="color cornerShow">
+    <div id="corner" class="color cornerShow" title="Change accent color" aria-label="Change accent color">
       <Fragment set:html={cornerSvg} />
     </div>
   </nav>
@@ -51,33 +56,40 @@ import '../styles/main-frame.css';
     <div id="mainContainer">
       {
         siteData.projects.map((project, index) => (
-          <section class="project">
-            <header>
-              <span class="projectTitle color">{project.title}</span>
-              <span class="projectDesc">{project.description}</span>
-            </header>
-            <div class="showcase colorLight">
-              <div class="projectYear">{project.year}</div>
-              <div class="imageFrame">
-                <a href={project.link}>
-                  <div class="imageWrapper">
-                    <Image
-                      src={project.img}
-                      alt={project.title}
-                      width={720}
-                      height={400}
-                      widths={[720, 1440]}
-                      sizes="(max-width: 900px) 90vw, 720px"
-                      loading={index === 0 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      fetchpriority={index === 0 ? 'high' : undefined}
-                    />
-                  </div>
-                </a>
-                <Fragment set:html={frameSvg} />
-              </div>
+          <article class="project">
+            <div class="projectYear colorLight" aria-hidden="true">{project.year}</div>
+            <div class="projectBody">
+              <header>
+                <div class="projectHeadingRow">
+                  <h2 class="projectTitle color">
+                    <a href={project.link}>{project.title}</a>
+                  </h2>
+                  <span class="projectYearMobile colorLight">{project.year}</span>
+                </div>
+                <p class="projectDesc">{project.description}</p>
+              </header>
+              <a class="imageFrame" href={project.link}>
+                <div class="frameBar" aria-hidden="true">
+                  <span class="frameDot"></span>
+                  <span class="frameDot"></span>
+                  <span class="frameDot"></span>
+                </div>
+                <div class="imageWrapper">
+                  <Image
+                    src={project.img}
+                    alt={project.title}
+                    width={720}
+                    height={400}
+                    widths={[720, 1440]}
+                    sizes="(max-width: 900px) 90vw, 720px"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    fetchpriority={index === 0 ? 'high' : undefined}
+                  />
+                </div>
+              </a>
             </div>
-          </section>
+          </article>
         ))
       }
     </div>
