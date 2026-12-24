@@ -1,0 +1,111 @@
+:root {
+  --main-color: #BE3455;
+  --secondary-color: color-mix(in srgb, var(--main-color) 80%, transparent);
+  --transition-ease: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Minimal reset matching legacy nib global-reset() */
+html, body, div, span, h1, h2, h3, h4, h5, h6, p, a, img, ol, ul, li,
+article, aside, canvas, footer, header, main, nav, section {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+
+body {
+  line-height: 1;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  @media (min-width: 901px) {
+    overflow: hidden;
+  }
+}
+
+*::selection {
+  transition: color var(--transition-ease), background-color var(--transition-ease);
+  background-color: #333;
+  color: var(--main-color);
+}
+
+a:link,
+a:active,
+a:visited,
+a:hover {
+  text-decoration: none;
+  color: inherit;
+}
+
+.color {
+  transition: color var(--transition-ease), fill var(--transition-ease);
+  color: var(--main-color);
+  fill: currentColor;
+
+  &::before,
+  &::after {
+    background-color: currentColor;
+    transition: background-color var(--transition-ease);
+  }
+}
+
+.colorLight {
+  transition: color var(--transition-ease), fill var(--transition-ease);
+  color: var(--secondary-color);
+  fill: currentColor;
+
+  &::before,
+  &::after {
+    background-color: currentColor;
+    transition: background-color var(--transition-ease);
+  }
+}
+
+.colorBg {
+  transition: background-color var(--transition-ease);
+  background-color: var(--main-color);
+}
+
+.colorHover {
+  transition: background-color var(--transition-ease), color var(--transition-ease);
+
+  &:hover {
+    color: var(--main-color);
+    background-color: white;
+  }
+}
+
+.colorScroll {
+  --scrollbar-thumb: rgba(255, 255, 255, 0.5);
+  --scrollbar-track: var(--secondary-color);
+
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+@supports not (scrollbar-color: auto) {
+  .colorScroll {
+    scrollbar-width: auto;
+  }
+
+  .colorScroll::-webkit-scrollbar {
+    transition: background-color var(--transition-ease);
+    width: 8px;
+    background-color: var(--scrollbar-track);
+  }
+
+  .colorScroll::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+  }
+}
+
+.svg-pattern rect {
+  font-size: 6px;
+  transition: all var(--transition-ease);
+}

@@ -19,5 +19,6 @@ Icon?
 ehthumbs.db
 Thumbs.db
 
+.astro/
 dist/
 src/miscellaneous/projects/

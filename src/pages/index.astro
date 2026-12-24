@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import { siteData } from '../data/site';
+
+import logoSvg from '../assets/svg/logo.svg?raw';
+import blankSvg from '../assets/svg/blank.svg?raw';
+import cornerSvg from '../assets/svg/corner.svg?raw';
+import frameSvg from '../assets/svg/frame.svg?raw';
+
+import '../styles/base.css';
+import '../styles/nav.css';
+import '../styles/main-frame.css';
+---
+
+<BaseLayout title={siteData.title}>
+  <nav class="colorBg">
+    <canvas id="asideBG" class="colorBg colorLight"></canvas>
+    <div id="navContainer">
+      <section id="logo" class="color">
+        <Fragment set:html={logoSvg} />
+        <Fragment set:html={blankSvg} />
+      </section>
+      <section id="title">
+        <h1>{siteData.title}</h1>
+        <h2>{siteData.subtitle}</h2>
+      </section>
+      <section id="social">
+        {
+          siteData.social.map((so) => (
+            <a class={so.linkClass} href={so.link} aria-label={so.label}>
+              <SocialIcon id={so.id} />
+            </a>
+          ))
+        }
+      </section>
+      <section id="description">
+        {siteData.description.map((line) => <p>{line}</p>)}
+      </section>
+      <footer>
+        <a class="colorHover" id="resume" href="/assets/data/resume.pdf">Resume</a>
+        <p id="copyright">{siteData.copyright}</p>
+      </footer>
+    </div>
+    <div id="corner" class="color cornerShow">
+      <Fragment set:html={cornerSvg} />
+    </div>
+  </nav>
+  <main class="colorScroll">
+    <div id="mainContainer">
+      {
+        siteData.projects.map((project, index) => (
+          <section class="project">
+            <header>
+              <span class="projectTitle color">{project.title}</span>
+              <span class="projectDesc">{project.description}</span>
+            </header>
+            <div class="showcase colorLight">
+              <div class="projectYear">{project.year}</div>
+              <div class="imageFrame">
+                <a href={project.link}>
+                  <div class="imageWrapper">
+                    <Image
+                      src={project.img}
+                      alt={project.title}
+                      width={720}
+                      height={400}
+                      widths={[720, 1440]}
+                      sizes="(max-width: 900px) 90vw, 720px"
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      fetchpriority={index === 0 ? 'high' : undefined}
+                    />
+                  </div>
+                </a>
+                <Fragment set:html={frameSvg} />
+              </div>
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </main>
+
+  <script>
+    import '../scripts/main';
+  </script>
+</BaseLayout>

@@ -1,45 +1,27 @@
 {
   "name": "thomas-site",
-  "version": "1.0.0",
-  "main": "index.js",
-  "scripts": {
-    "deploy": "npx gulp dist && ssh site 'mv /usr/share/nginx/html/projects /tmp/' && ssh site 'rm -r /usr/share/nginx/html/ && mkdir /usr/share/nginx/html' && cd dist && scp -r * site:/usr/share/nginx/html/ && ssh site 'mv /tmp/projects /usr/share/nginx/html/'",
-    "build": "npx gulp dist"
-  },
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal Website for Thomas Yang",
   "author": "Thomas Yang <jscnm1993@gmail.com>",
   "license": "MIT",
-  "description": "Personal Website for Thomas Yang",
-  "devDependencies": {
-    "chai": "^3.5.0",
-    "chai-things": "^0.2.0",
-    "gulp-mocha": "^4.3.1",
-    "mocha": "^3.3.0"
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "typecheck": "astro check && tsc --noEmit"
   },
   "dependencies": {
-    "coffee-loader": "^0.7.3",
-    "coffee-script": "^1.12.5",
-    "css-loader": "^0.28.0",
-    "debug": "^2.6.6",
-    "del": "^2.2.2",
-    "domready": "^1.0.8",
-    "file-loader": "^0.11.1",
-    "gulp": "^4.0.0",
-    "gulp-changed": "^3.0.0",
-    "gulp-load-plugins": "^1.5.0",
-    "gulp-plumber": "^1.1.0",
-    "gulp-pug": "^3.3.0",
-    "gulp-util": "^3.0.8",
-    "natives": "^1.1.6",
-    "nib": "^1.1.2",
-    "pug": "^2.0.0-beta6",
-    "require-dir": "^0.3.1",
-    "run-sequence": "^1.2.2",
-    "style-loader": "^0.16.1",
-    "stylus": "^0.54.5",
-    "stylus-loader": "^3.0.1",
-    "url-loader": "^0.5.8",
-    "webpack": "^2.4.1",
-    "webpack-dev-server": "^2.4.5",
-    "webpack-manifest-plugin": "^1.1.0"
+    "astro": "^5.7.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
   }
 }

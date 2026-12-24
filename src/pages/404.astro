@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteData } from '../data/site';
+import '../styles/404.css';
+
+const rows = Array.from({ length: 40 }, (_, i) => i);
+const cols = Array.from({ length: 160 }, (_, i) => i);
+---
+
+<BaseLayout title={siteData.title}>
+  <h1>Here goes nothing</h1>
+  <div class="Canvas404" id="canvas">
+    {
+      rows.map((rowN) => (
+        <div class="Row404" data-row={rowN}>
+          {cols.map((colN) => (
+            <input type="checkbox" data-row={rowN} data-col={colN} aria-label="404 pixel" />
+          ))}
+        </div>
+      ))
+    }
+  </div>
+  <p id="copyright">{siteData.copyright}</p>
+
+  <script>
+    import '../scripts/404';
+  </script>
+</BaseLayout>
